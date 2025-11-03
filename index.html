@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soal Persamaan Garis Lurus</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: #e3eee3; /* hijau sage lembut */
+    color: #2f3e2f;
+    text-align: center;
+    padding: 40px;
+  }
+
+  h2 {
+    color: #264a2a;
+    background-color: #c4d8c3;
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 12px;
+  }
+
+  .soal {
+    background-color: #f2f7f2;
+    border: 2px solid #b6c9ad;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 25px auto;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 12px rgba(100, 120, 90, 0.2);
+  }
+
+  select, button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    border: 1.5px solid #8ea68a;
+    margin-top: 10px;
+  }
+
+  select {
+    background-color: #f8fbf7;
+  }
+
+  button {
+    background-color: #7b9e7c;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #5e8560;
+  }
+
+  #hasil {
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+  #penjelasan {
+    display: none;
+    background-color: #edf4eb;
+    border-left: 5px solid #7b9e7c;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    max-width: 600px;
+    text-align: left;
+  }
+
+  #penjelasan h3 {
+    color: #2f4f2f;
+  }
+</style>
+</head>
+<body>
+
+<h2>Soal Persamaan Garis Lurus 🌿</h2>
+
+<div class="soal">
+  <p>Garis lurus melalui titik <b>C(–1, 4)</b> dan memiliki gradien <b>½</b>. Tentukan persamaan garis lurus tersebut!</p>
+
+  <select id="jawaban">
+    <option value="">-- Pilih jawabanmu --</option>
+    <option value="A">A. y = ½x + 3½</option>
+    <option value="B">B. y = ½x – 3½</option>
+    <option value="C">C. y = –½x + 3½</option>
+    <option value="D">D. y = 2x + 4</option>
+  </select>
+  <br>
+  <button onclick="periksaJawaban()">Periksa Jawaban</button>
+
+  <p id="hasil"></p>
+</div>
+
+<div id="penjelasan">
+  <h3>Penjelasan 🌱</h3>
+  <p>Gunakan rumus garis yang melalui titik <i>(x₁, y₁)</i> dan gradien <i>m</i>:</p>
+  <p style="font-style: italic;">y - y₁ = m(x - x₁)</p>
+
+  <p>Substitusi titik <b>(–1, 4)</b> dan <b>m = ½</b>:</p>
+  <p>y - 4 = ½(x - (–1))</p>
+  <p>y - 4 = ½(x + 1)</p>
+  <p>y - 4 = ½x + ½</p>
+  <p>y = ½x + 4½</p>
+
+  <p>Atau bisa ditulis sebagai <b>y = ½x + 3½</b></p>
+
+  <p>✅ Jadi jawabannya adalah <b>A. y = ½x + 3½</b></p>
+</div>
+
+<script>
+function periksaJawaban() {
+  const jawaban = document.getElementById("jawaban").value;
+  const hasil = document.getElementById("hasil");
+  const penjelasan = document.getElementById("penjelasan");
+
+  if (jawaban === "") {
+    hasil.textContent = "🌼 Silakan pilih jawaban terlebih dahulu!";
+    hasil.style.color = "#8b0000";
+    return;
+  }
+
+  if (jawaban === "A") {
+    hasil.textContent = "✅ Jawaban kamu benar! Hebat sekali 🌟";
+    hasil.style.color = "#1f5c2e";
+  } else {
+    hasil.textContent = "❌ Jawaban kamu belum tepat, perhatikan penjelasan di bawah.";
+    hasil.style.color = "#a32a2a";
+  }
+
+  penjelasan.style.display = "block";
+}
+</script>
+
+</body>
+</html>
